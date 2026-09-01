@@ -176,7 +176,7 @@ Jupyter ascolta sulla porta:
 Dal **computer locale**, aprire il tunnel SSH:
 
 ```bash
-ssh -L 4444:10.67.22.10:8888 nmeneguz@gate.cloudveneto.it
+ssh -L 4444:10.67.22.10:8888 username@gate.cloudveneto.it
 ```
 
 Una volta aperto il tunnel, nel browser locale utilizzare:
