@@ -63,10 +63,10 @@ def run_lloyd(df_dask, col_data, initial_centers, max_iter=10, tol=1e-4):
 
         shift = np.sum((new_centers - centers) ** 2)
         centers = new_centers
-        print(f"  [Lloyd] Round {iteration + 1}: shift = {shift:.6f}")
+        #print(f"  [Lloyd] Round {iteration + 1}: shift = {shift:.6f}")
 
         if shift < tol:
-            print(f"  [Lloyd] Convergenza raggiunta al round {iteration + 1}")
+            #print(f"  [Lloyd] Convergenza raggiunta al round {iteration + 1}")
             break
 
     return centers

@@ -17,6 +17,7 @@ from .oversampling import select_candidates
 from .weighting import assign_weights
 from .reduction import weighted_kmeans_pp_master
 from .lloyd import run_lloyd
+from .pipeline import fit_kmeans_best_of_n
 
 __all__ = [
     "initial_cost",
@@ -24,5 +25,6 @@ __all__ = [
     "select_candidates",
     "assign_weights",
     "weighted_kmeans_pp_master",
-    "run_lloyd"
+    "run_lloyd",
+    "fit_kmeans_best_of_n"
 ]
