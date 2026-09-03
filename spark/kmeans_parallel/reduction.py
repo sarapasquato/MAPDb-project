@@ -24,14 +24,7 @@ def weighted_kmeans_pp_local(
 ) -> np.ndarray:
     """
     Reduce a weighted set of candidate points to exactly k centers.
-
-    This mirrors the sequential k-means++ sampling scheme, with one
-    difference: the probability of selecting a given candidate as the next
-    center is proportional to both its squared distance to the closest
-    already-selected center *and* its weight (how many original data points
-    it represents). A heavily-weighted candidate behaves as if it were
-    repeated `weight` times in an unweighted k-means++ run.
-
+    
     Args:
         candidate_array: Array of candidate points, shape
             (n_candidates, n_features).
@@ -50,15 +43,19 @@ def weighted_kmeans_pp_local(
     first_index = rng.choice(n_candidates, p=weights / weights.sum())
     selected_centers = [candidate_array[first_index]]
 
+    # running minimum squared distance of each candidate to the closest center chosen so far
+    min_sq_dists = np.sum((candidate_array - candidate_array[first_index]) ** 2, axis=1)
+
     for _ in range(1, k):
-        squared_dists_to_nearest = np.array([
-            min(np.sum((point - center) ** 2) for center in selected_centers)
-            for point in candidate_array
-        ])
-        selection_probabilities = squared_dists_to_nearest * weights
+        selection_probabilities = min_sq_dists * weights
         selection_probabilities = selection_probabilities / selection_probabilities.sum()
 
         next_index = rng.choice(n_candidates, p=selection_probabilities)
-        selected_centers.append(candidate_array[next_index])
+        next_center = candidate_array[next_index]
+        selected_centers.append(next_center)
+
+        # update the running minimum ONLY against the newly added center (vectorized)
+        new_dists = np.sum((candidate_array - next_center) ** 2, axis=1)
+        min_sq_dists = np.minimum(min_sq_dists, new_dists)
 
     return np.stack(selected_centers)
